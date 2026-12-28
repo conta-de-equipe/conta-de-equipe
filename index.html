@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora: assento pago hoje × licença única para a equipe</title>
+<meta name="description" content="Compare assentos pagos hoje com a licença base de pagamento único do Blue, dentro do limite de usuários do plano. Produto em inglês, cartão em dólar sem Pix, sem trial; a calculadora pode dizer não troque.">
+<meta property="og:title" content="Quanto sua equipe paga por assento — e quando não vale trocar?">
+<meta property="og:description" content="Calculadora honesta com condições na frente: inglês, dólar sem Pix, sem trial, limite de usuários e possível manutenção futura.">
+<meta property="og:type" content="website">
+<style>
+:root{color-scheme:light;--ink:#17202a;--muted:#52606d;--line:#d8dee3;--bg:#f6f8f7;--accent:#14532d;--dark:#111827;--warn:#fff7ed}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;max-width:860px;margin:0 auto;padding:24px 18px 64px;line-height:1.55;color:var(--ink)}
+h1{font-size:clamp(1.85rem,5vw,2.9rem);line-height:1.08;margin:.45em 0}.lead{font-size:1.1rem;color:#334155}
+.disclosure{background:var(--warn);border:1px solid #fed7aa;border-radius:12px;padding:12px 14px;font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;font-size:.9rem;font-weight:650}
+label{display:block;margin:18px 0 6px;font-weight:700}input,select{width:100%;padding:13px;border:1px solid #9aa7b1;border-radius:10px;font:inherit;background:#fff}
+input:focus,select:focus,button:focus,a:focus{outline:3px solid #93c5fd;outline-offset:2px}
+button{margin-top:22px;padding:14px 22px;border:0;border-radius:10px;background:var(--accent);color:#fff;font-weight:800;font-size:1rem;cursor:pointer;width:100%}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:24px}.small{font-size:.92rem;color:var(--muted)}
+a.cta{display:inline-block;margin-top:16px;padding:14px 20px;background:var(--dark);color:#fff;border-radius:10px;text-decoration:none;font-weight:800}
+a.cta.secondary{background:#fff;color:var(--dark);border:1px solid var(--dark);padding:10px 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:12px}caption{text-align:left;font-weight:750;padding:8px 0}td,th{border-bottom:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}
+.verdict{font-size:1.12rem;font-weight:800}.error{color:#991b1b;font-weight:700}
+#consent{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));background:var(--dark);color:#fff;border-radius:14px;padding:16px;box-shadow:0 10px 30px #0003;z-index:10}
+#consent button{margin:10px 8px 0 0;padding:11px 14px;background:#fff;color:var(--dark);width:auto}
+.check{display:flex;gap:10px;align-items:flex-start}.check input{width:22px;height:22px;margin-top:2px;flex:0 0 auto}
+</style>
+</head>
+<body>
+<header>
+<p class="disclosure"><strong>Divulgação de afiliado:</strong> esta página contém link de afiliado para o Blue. Se você comprar por ele, recebo comissão. Não sou o Blue nem represento a empresa.</p>
+<h1>Quanto sua equipe paga por assento — e quando uma licença única sai mais barata?</h1>
+<p class="lead">Compare os <strong>assentos pagos hoje</strong> com a licença base de pagamento único do Blue, dentro do limite de usuários do plano. Sem promessa de economia: a calculadora também diz quando <strong>não</strong> vale trocar.</p>
+<div class="chips" aria-label="Condições principais">
+<span class="chip">Produto em inglês</span><span class="chip">Cartão em dólar, sem Pix/boleto</span><span class="chip">Sem trial · garantia de 30 dias</span><span class="chip">Suspensos e clientes contam no limite</span><span class="chip">Manutenção futura possível: até US$50/ano</span>
+</div>
+</header>
+<main>
+<section aria-labelledby="calc-title">
+<h2 id="calc-title">Faça a conta com seu preço atual</h2>
+<p class="small">Não pré-carregamos um resultado favorável. Preencha os dois números separados: quem paga assento hoje nem sempre é quem contará no limite do Blue.</p>
+<div class="grid">
+<div><label for="paidSeats">Assentos pagos hoje</label><input id="paidSeats" type="number" min="1" max="10000" step="1" inputmode="numeric" placeholder="Ex.: 12" aria-describedby="paidHelp"><p class="small" id="paidHelp">Só quem gera cobrança por assento na ferramenta atual.</p></div>
+<div><label for="totalUsers">Usuários totais no Blue</label><input id="totalUsers" type="number" min="1" max="10000" step="1" inputmode="numeric" placeholder="Ex.: 20" aria-describedby="totalHelp"><p class="small" id="totalHelp">Some donos, admins, membros, clientes, view-only e suspensos: todos contam.</p></div>
+<div><label for="seat">Preço atual por assento pago/mês (US$)</label><input id="seat" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Ex.: 12,50" aria-describedby="seatHelp"><p class="small" id="seatHelp">Se paga em reais, converta pelo câmbio que você realmente paga e confira impostos/taxas do cartão fora desta conta.</p></div>
+<div><label for="years">Período de comparação</label><select id="years"><option value="1">1 ano</option><option value="2">2 anos</option><option value="3" selected>3 anos</option></select></div>
+<div><label for="pro">Precisa dos recursos Pro?</label><select id="pro"><option value="unknown" selected>Não sei — mostrar com e sem Pro</option><option value="0">Não</option><option value="1">Sim — US$500/ano por organização</option></select><p class="small">Pro inclui, entre outros, relatórios executivos, automações agendadas, time tracking/invoices e white label. Confira a lista oficial antes de decidir.</p></div>
+</div>
+<label class="check"><input id="maintenance" type="checkbox"><span>Incluir cenário conservador: manutenção futura no teto de US$50/ano durante todo o período</span></label>
+<p class="small" id="maintenanceHelp">Essa taxa não é cobrada hoje. Os termos permitem criá-la para organizações sem Pro/Enterprise, com aviso de pelo menos 90 dias segundo os docs oficiais. Com Pro, ela não se aplica.</p>
+<button id="calcBtn" type="button">Calcular e ver o veredito</button>
+<section class="card" id="out" aria-live="polite" tabindex="-1"><p class="verdict">Preencha assentos pagos, usuários totais e preço atual para ver a conta.</p><p class="small">A calculadora compara licença/mensalidade. Não prova equivalência de recursos, facilidade de migração ou adoção pela equipe.</p></section>
+</section>
+
+<section aria-labelledby="fit-title">
+<h2 id="fit-title">Quando faz sentido avaliar — e quando não trocar</h2>
+<div class="grid">
+<div class="card"><h3>Faz sentido avaliar</h3><ul><li>Equipe estável dentro de um limite de usuários, já contando clientes/view-only/suspensos.</li><li>Hoje quase todo mundo paga assento e a renovação está perto.</li><li>A equipe opera em inglês e a empresa paga cartão em dólar.</li><li>Os recursos do plano base atendem o fluxo, sem depender de Pro.</li></ul></div>
+<div class="card"><h3>Não troque pelo preço se…</h3><ul><li>Clientes/view-only são grátis hoje, mas empurram o total para um plano maior no Blue.</li><li>Você precisa de Pix, boleto ou parcelamento brasileiro.</li><li>Sem trial não funciona para a equipe; garantia de 30 dias não é teste grátis e não elimina custo de migração.</li><li>Recursos, integrações, suporte, dados/LGPD ou migração não foram confirmados para o seu caso.</li></ul></div>
+</div>
+</section>
+
+<section aria-labelledby="plans-title">
+<h2 id="plans-title">Planos oficiais usados na conta</h2>
+<div class="table-wrap"><table>
+<caption>Licença base de pagamento único, dentro do limite de usuários</caption>
+<thead><tr><th scope="col">Plano</th><th scope="col">Pagamento inicial único</th><th scope="col">Usuários no total</th></tr></thead>
+<tbody>
+<tr><td>Starter</td><td>US$99</td><td>até 5</td></tr>
+<tr><td>Starter+</td><td>US$199</td><td>até 15</td></tr>
+<tr><td>Growth</td><td>US$299</td><td>até 30</td></tr>
+<tr><td>Growth+</td><td>US$499</td><td>até 75</td></tr>
+<tr><td>Scale</td><td>US$999</td><td>até 150</td></tr>
+</tbody></table></div>
+<p class="small">Starter+ e Growth+ constam nos docs oficiais de billing como disponíveis dentro do Blue; a página pública de preços lista Starter, Growth e Scale. Confirme disponibilidade e preço no checkout oficial antes de comprar. Acima de 150 usuários é Enterprise sob consulta; a calculadora não estima esse preço. Pro é opcional, US$500/ano por organização. Upgrade de tier paga a diferença segundo os docs oficiais.</p>
+<p class="small">Fontes oficiais consultadas em 28/12/2026: <a href="https://blue.app/pricing">blue.app/pricing</a>, <a href="https://blue.app/docs/organizations/billing">docs de billing</a>, <a href="https://blue.app/affiliates">programa de afiliados</a> e <a href="https://blue.app/legal/partner-agreement">acordo de afiliado</a>.</p>
+</section>
+
+<section aria-labelledby="faq-title">
+<h2 id="faq-title">Objeções, sem letra miúda</h2>
+<ul>
+<li><strong>É pagamento único para sempre?</strong> A licença base é pagamento inicial único dentro do limite do plano. Pro é anual opcional e pode surgir manutenção de até US$50/ano sem Pro/Enterprise.</li>
+<li><strong>Tem trial?</strong> Não nesta oferta. Há garantia de reembolso de 30 dias do fornecedor; confira condições no site oficial. Garantia não é teste grátis.</li>
+<li><strong>Quem conta no limite?</strong> Donos, admins, membros, clientes, view-only e suspensos.</li>
+<li><strong>E se passar do limite?</strong> Os docs oficiais dizem que upgrade de tier paga a diferença. Confirme o plano exato antes de migrar.</li>
+<li><strong>Recursos e migração são equivalentes?</strong> A calculadora não prova isso. Confira recursos, integrações, importação, suporte, onde ficam os dados e condições de reembolso na página oficial.</li>
+<li><strong>Por que a página recomenda?</strong> Porque há link de afiliado: se comprar por ele, recebo comissão. O veredito pode ser “não troque”.</li>
+</ul>
+</section>
+
+<section aria-labelledby="privacy-title">
+<h2 id="privacy-title">Privacidade e medição</h2>
+<p class="small">A calculadora roda no seu navegador. Se você aceitar a medição, um pixel da Meta pode registrar visualização da página, início/conclusão da calculadora e clique de saída, apenas com faixas de tamanho/período/veredito — sem enviar os valores exatos digitados. Você pode recusar e usar a calculadora normalmente. <button id="reviewConsent" type="button" style="width:auto;padding:8px 12px;margin:6px 0;background:#fff;color:#111827;border:1px solid #111827">Rever preferência de medição</button></p>
+<p class="small">Ao clicar no link de afiliado, você sai desta página e passa a estar sujeito aos termos e à política de privacidade do Blue.</p>
+</section>
+<noscript><div class="card"><p><strong>Sem JavaScript:</strong> use a tabela de planos acima e confira condições no site oficial.</p><p><a href="https://blue.app/?via=ef4f2d799a55" rel="sponsored nofollow noopener">Ver o Blue e os planos oficiais</a> — link de afiliado.</p></div></noscript>
+</main>
+
+<div id="consent" role="dialog" aria-label="Preferência de medição" hidden>
+<p>Usamos cookies de medição para entender cliques nesta página. Você pode recusar e usar a calculadora normalmente.</p>
+<button id="acceptCookies" type="button">Aceitar medição</button><button id="rejectCookies" type="button">Recusar</button>
+</div>
+
+<script>
+const AFFILIATE_LINK = "https://blue.app/?via=ef4f2d799a55";
+const META_PIXEL_ID = "";
+const $ = id => document.getElementById(id);
+const money = v => (v < 0 ? '−US$ ' : 'US$ ') + Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const money0 = v => (v < 0 ? '−US$ ' : 'US$ ') + Math.abs(Math.round(v)).toLocaleString('en-US');
+let started=false, completed=false;
+function track(name, params={}){ if(window.fbq) fbq('trackCustom', name, params); }
+function plan(p){
+  if(p<=5) return ['Starter',99];
+  if(p<=15) return ['Starter+',199];
+  if(p<=30) return ['Growth',299];
+  if(p<=75) return ['Growth+',499];
+  if(p<=150) return ['Scale',999];
+  return ['Enterprise (sob consulta)',null];
+}
+function peopleBand(p){ return p<=5?'ate_5':p<=15?'6_15':p<=30?'16_30':p<=75?'31_75':p<=150?'76_150':'acima_150'; }
+function parseNumber(id){
+  const raw=$(id).value.trim().replace(/\s/g,'').replace(',','.');
+  return raw==='' ? NaN : Number(raw);
+}
+function scenario(label,current,blue,monthlyCurrent,proOn,maint,years){
+  const diff=current-blue;
+  const pct=current>0 ? diff/current*100 : 0;
+  const monthlyBlueRecurring=(proOn?500/12:0)+(maint?50/12:0);
+  const monthlySaving=monthlyCurrent-monthlyBlueRecurring;
+  const license=blue-(proOn?500*years:0)-(maint?50*years:0);
+  const payback=monthlySaving>0 ? license/monthlySaving : Infinity;
+  let verdict, cls='';
+  if(diff<=0){ verdict='Não troque pelo preço: neste cenário, sua ferramenta atual sai mais barata.'; cls='nao_troque'; }
+  else if(pct<15 || payback>years*12){ verdict='Diferença pequena demais para justificar migração só por preço.'; cls='diferenca_pequena'; }
+  else { verdict='A conta favorece avaliar — se recursos, inglês e dólar funcionarem para a equipe.'; cls='avaliar'; }
+  return {label,current,blue,diff,pct,payback,verdict,cls};
+}
+function calc(){
+  const paid=parseNumber('paidSeats'), total=parseNumber('totalUsers'), seat=parseNumber('seat'), years=+$('years').value;
+  const proChoice=$('pro').value;
+  const out=$('out');
+  if(!Number.isInteger(paid)||paid<1||paid>10000||!Number.isInteger(total)||total<1||total>10000||!Number.isFinite(seat)||seat<0){
+    out.innerHTML='<p class="verdict error">Confira os números: assentos pagos e usuários totais precisam ser inteiros a partir de 1; preço atual pode ser zero, mas não negativo.</p>';
+    out.focus(); return;
+  }
+  const current=paid*seat*12*years;
+  const monthlyCurrent=paid*seat;
+  const [name,price]=plan(total);
+  if(price===null){
+    out.innerHTML='<p class="verdict">Acima de 150 usuários, não estime pelo preço público.</p><p>Seu custo atual estimado é '+money0(current)+' em '+years+' ano(s). Peça cotação Enterprise e compare recursos, migração e suporte antes de decidir.</p><p class="small">Divulgação: o link abaixo é de afiliado; se comprar por ele, recebo comissão.</p><a class="cta secondary" href="'+AFFILIATE_LINK+'" rel="sponsored nofollow noopener" data-outbound="1">Conferir o Blue mesmo assim</a>';
+    bindOutbound(); if(!completed){completed=true;track('CalculatorComplete',{people_band:peopleBand(total),years:years,plan:'enterprise',verdict:'cotacao'});} out.focus(); return;
+  }
+  const maint=$('maintenance').checked;
+  const scenarios=[];
+  if(proChoice==='unknown'){
+    scenarios.push(scenario('Sem Pro',current,price+(maint?50*years:0),monthlyCurrent,false,maint,years));
+    scenarios.push(scenario('Com Pro',current,price+500*years,monthlyCurrent,true,false,years));
+  } else {
+    const proOn=proChoice==='1';
+    scenarios.push(scenario(proOn?'Com Pro':'Sem Pro',current,price+(proOn?500*years:0)+(!proOn&&maint?50*years:0),monthlyCurrent,proOn,!proOn&&maint,years));
+  }
+  let html='<div class="table-wrap"><table><caption>Comparação em '+years+' ano(s): '+paid+' assento(s) pago(s) hoje × '+total+' usuário(s) no total no Blue '+name+'</caption><thead><tr><th scope="col">Cenário</th><th scope="col">Ferramenta atual</th><th scope="col">Blue</th><th scope="col">Diferença</th><th scope="col">Payback da licença</th></tr></thead><tbody>';
+  scenarios.forEach(s=>{
+    html+='<tr><th scope="row">'+s.label+'</th><td>'+money0(s.current)+'</td><td>'+money0(s.blue)+'</td><td><strong>'+money0(s.diff)+' ('+s.pct.toFixed(1).replace('.',',')+'%)</strong></td><td>'+(Number.isFinite(s.payback)?s.payback.toFixed(1).replace('.',',')+' meses':'não paga')+'</td></tr>';
+  });
+  html+='</tbody></table></div>';
+  scenarios.forEach(s=>{ html+='<p class="verdict">'+s.label+': '+s.verdict+'</p>'; });
+  html+='<p class="small">Conta com '+paid+' × '+money(seat)+'/mês na ferramenta atual. Não inclui migração, treinamento, impostos, câmbio, IOF/taxas do cartão, suporte nem custo de oportunidade. Starter+/Growth+ constam nos docs de billing; confirme no checkout oficial.</p>';
+  const best=scenarios.reduce((a,b)=>b.diff>a.diff?b:a,scenarios[0]);
+  html+='<p class="small">Divulgação: o link abaixo é de afiliado; se comprar por ele, recebo comissão.</p>';
+  if(best.cls==='avaliar') html+='<a class="cta" href="'+AFFILIATE_LINK+'" rel="sponsored nofollow noopener" data-outbound="1">Ver o Blue e conferir planos oficiais</a>';
+  else html+='<a class="cta secondary" href="'+AFFILIATE_LINK+'" rel="sponsored nofollow noopener" data-outbound="1">Conferir os planos mesmo assim</a>';
+  out.innerHTML=html; bindOutbound();
+  if(!completed){completed=true;track('CalculatorComplete',{people_band:peopleBand(total),years:years,plan:name,verdict:best.cls});}
+  out.focus();
+}
+function bindOutbound(){
+  document.querySelectorAll('[data-outbound]').forEach(a=>{
+    if(a.dataset.bound) return; a.dataset.bound='1';
+    a.addEventListener('click',()=>track('OutboundAffiliateClick',{destination:'blue'}));
+  });
+}
+['paidSeats','totalUsers','seat','years','pro','maintenance'].forEach(id=>$(id).addEventListener('input',()=>{
+  if(!started){started=true;track('CalculatorStart');}
+  $('maintenance').disabled=$('pro').value==='1';
+}));
+$('calcBtn').addEventListener('click',calc);
+
+function loadPixel(){
+  if(!META_PIXEL_ID || window.fbq) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init',META_PIXEL_ID);fbq('track','PageView');
+}
+function storageGet(){ try{return localStorage.getItem('measurement-consent');}catch(e){return null;} }
+function storageSet(v){ try{localStorage.setItem('measurement-consent',v);}catch(e){} }
+const consentChoice=storageGet();
+if(META_PIXEL_ID && !consentChoice) $('consent').hidden=false;
+if(consentChoice==='accepted') loadPixel();
+$('acceptCookies').addEventListener('click',()=>{storageSet('accepted');$('consent').hidden=true;loadPixel();});
+$('rejectCookies').addEventListener('click',()=>{storageSet('rejected');$('consent').hidden=true;});
+$('reviewConsent').addEventListener('click',()=>{ if(META_PIXEL_ID) $('consent').hidden=false; else alert('A medição ainda não está configurada nesta página.'); });
+</script>
+</body>
+</html>
