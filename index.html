@@ -31,7 +31,7 @@ a.cta.secondary{background:#fff;color:var(--dark);border:1px solid var(--dark);p
 <body>
 <header>
 <p class="disclosure"><strong>Divulgação de afiliado:</strong> esta página contém link de afiliado para o Blue. Se você comprar por ele, recebo comissão. Não sou o Blue nem represento a empresa.</p>
-<h1>Quanto sua equipe paga por assento — e quando uma licença única sai mais barata?</h1>
+<h1>Quanto sua equipe paga por assento — e quando um pagamento inicial sai mais barato?</h1>
 <p class="lead">Compare os <strong>assentos pagos hoje</strong> com a licença base de pagamento único do Blue, dentro do limite de usuários do plano. Sem promessa de economia: a calculadora também diz quando <strong>não</strong> vale trocar.</p>
 <div class="chips" aria-label="Condições principais">
 <span class="chip">Produto em inglês</span><span class="chip">Cartão em dólar, sem Pix/boleto</span><span class="chip">Sem trial · garantia de 30 dias</span><span class="chip">Suspensos e clientes contam no limite</span><span class="chip">Manutenção futura possível: até US$50/ano</span>
@@ -105,12 +105,12 @@ a.cta.secondary{background:#fff;color:var(--dark);border:1px solid var(--dark);p
 
 <script>
 const AFFILIATE_LINK = "https://blue.app/?via=ef4f2d799a55";
-const META_PIXEL_ID = "";
+const META_PIXEL_ID = "2669950300185062";
 const $ = id => document.getElementById(id);
 const money = v => (v < 0 ? '−US$ ' : 'US$ ') + Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const money0 = v => (v < 0 ? '−US$ ' : 'US$ ') + Math.abs(Math.round(v)).toLocaleString('en-US');
 let started=false, completed=false;
-function track(name, params={}){ if(window.fbq) fbq('trackCustom', name, params); }
+const UTM_PARAMS=(()=>{const q=new URLSearchParams(location.search),o={};['utm_source','utm_medium','utm_campaign','utm_content','placement','source'].forEach(k=>{const v=q.get(k);if(v)o[k]=String(v).slice(0,100);});return o;})(); let consentState='unknown';const eventQueue=[]; function track(name,params={}){const p={...UTM_PARAMS,...params};if(consentState==='accepted'&&window.fbq)fbq('trackCustom',name,p);else if(consentState==='unknown')eventQueue.push([name,p]);} function flushQueue(){while(eventQueue.length){const [n,p]=eventQueue.shift();if(window.fbq)fbq('trackCustom',n,p);}}
 function plan(p){
   if(p<=5) return ['Starter',99];
   if(p<=15) return ['Starter+',199];
@@ -191,15 +191,15 @@ $('calcBtn').addEventListener('click',calc);
 function loadPixel(){
   if(!META_PIXEL_ID || window.fbq) return;
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init',META_PIXEL_ID);fbq('track','PageView');
+  fbq('init',META_PIXEL_ID);fbq('track','PageView',UTM_PARAMS);flushQueue();
 }
 function storageGet(){ try{return localStorage.getItem('measurement-consent');}catch(e){return null;} }
 function storageSet(v){ try{localStorage.setItem('measurement-consent',v);}catch(e){} }
 const consentChoice=storageGet();
 if(META_PIXEL_ID && !consentChoice) $('consent').hidden=false;
-if(consentChoice==='accepted') loadPixel();
-$('acceptCookies').addEventListener('click',()=>{storageSet('accepted');$('consent').hidden=true;loadPixel();});
-$('rejectCookies').addEventListener('click',()=>{storageSet('rejected');$('consent').hidden=true;});
+if(consentChoice==='accepted'){consentState='accepted';loadPixel();}else if(consentChoice==='rejected'){consentState='rejected';eventQueue.length=0;}
+$('acceptCookies').addEventListener('click',()=>{storageSet('accepted');consentState='accepted';$('consent').hidden=true;if(window.fbq){fbq('consent','grant');fbq('track','PageView',UTM_PARAMS);flushQueue();}else loadPixel();});
+$('rejectCookies').addEventListener('click',()=>{storageSet('rejected');consentState='rejected';eventQueue.length=0;if(window.fbq)fbq('consent','revoke');$('consent').hidden=true;});
 $('reviewConsent').addEventListener('click',()=>{ if(META_PIXEL_ID) $('consent').hidden=false; else alert('A medição ainda não está configurada nesta página.'); });
 </script>
 </body>
