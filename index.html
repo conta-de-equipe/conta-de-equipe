@@ -110,10 +110,11 @@ const META_PIXEL_ID = "2669950300185062";
 const $ = id => document.getElementById(id);
 const money = v => (v < 0 ? '−US$ ' : 'US$ ') + Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const money0 = v => (v < 0 ? '−US$ ' : 'US$ ') + Math.abs(Math.round(v)).toLocaleString('en-US');
-let started=false, completed=false, lastVerdict='not_calculated', lastPlan='unknown';
+let started=false, completed=false, errorSent=false, lastVerdict='not_calculated', lastPlan='unknown', lastPeopleBand='unknown', lastYears='unknown';
 function attributionParams(){ const q=new URLSearchParams(location.search); const clean=v=>(v||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,80); return {utm_source:clean(q.get('utm_source')),utm_medium:clean(q.get('utm_medium')),utm_campaign:clean(q.get('utm_campaign')),utm_content:clean(q.get('utm_content')),placement:clean(q.get('placement')),site_source_name:clean(q.get('site_source_name'))}; }
 const pendingEvents=[];
-function track(name, params={}){ const payload={...params,...attributionParams()}; if(consentChoice==='rejected') return; if(consentChoice!=='accepted'){pendingEvents.push([name,payload]);return;} loadPixel(); if(window.fbq) fbq('trackCustom', name, payload); }
+function eventId(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,10); }
+function track(name, params={}){ const payload={...params,...attributionParams()}; const id=eventId(); if(consentChoice==='rejected') return; if(consentChoice!=='accepted'){pendingEvents.push([name,payload,id]);return;} loadPixel(); if(window.fbq) fbq('trackCustom', name, payload, {eventID:id}); }
 function plan(p){
   if(p<=5) return ['Starter',99];
   if(p<=15) return ['Starter+',199];
@@ -145,6 +146,7 @@ function calc(){
   const proChoice=$('pro').value;
   const out=$('out');
   if(!Number.isInteger(paid)||paid<1||paid>10000||!Number.isInteger(total)||total<1||total>10000||!Number.isFinite(seat)||seat<=0){
+    if(!errorSent){errorSent=true;track('CalculatorError',{reason:'invalid_inputs'});}
     out.innerHTML='<p class="verdict error">Confira os números: assentos pagos e usuários totais precisam ser inteiros a partir de 1; preço atual precisa ser maior que zero para haver veredito.</p>';
     out.focus(); return;
   }
@@ -153,7 +155,7 @@ function calc(){
   const [name,price]=plan(total);
   if(price===null){
     out.innerHTML='<p class="verdict">Acima de 150 usuários, não estime pelo preço público.</p><p>Seu custo atual estimado é '+money0(current)+' em '+years+' ano(s). Peça cotação Enterprise e compare recursos, migração e suporte antes de decidir.</p><p class="small">Divulgação: o link abaixo é de afiliado; se comprar por ele, recebo comissão.</p><a class="cta secondary" href="'+AFFILIATE_LINK+'" rel="sponsored nofollow noopener" data-outbound="1">Conferir o Blue mesmo assim</a>';
-    bindOutbound(); if(!completed){completed=true;track('CalculatorComplete',{people_band:peopleBand(total),years:years,plan:'enterprise',verdict:'cotacao'});} out.focus(); return;
+    bindOutbound(); lastVerdict='cotacao';lastPlan='enterprise';lastPeopleBand=peopleBand(total);lastYears=years; if(!completed){completed=true;track('CalculatorComplete',{people_band:lastPeopleBand,years:years,plan:'enterprise',verdict:'cotacao',pro_choice:proChoice,maintenance_scenario:'unknown'});} out.focus(); return;
   }
   const maint=$('maintenance').checked;
   const scenarios=[];
@@ -178,13 +180,13 @@ function calc(){
   if(best.cls==='avaliar') html+='<a class="cta" href="'+AFFILIATE_LINK+'" rel="sponsored nofollow noopener" data-outbound="1">Ver o Blue e conferir planos oficiais</a>';
   else html+='<a class="cta secondary" href="'+AFFILIATE_LINK+'" rel="sponsored nofollow noopener" data-outbound="1">Conferir os planos mesmo assim</a>';
   out.innerHTML=html; bindOutbound();
-  lastVerdict=best.cls;lastPlan=name;track('CalculatorComplete',{people_band:peopleBand(total),years:years,plan:name,verdict:best.cls,pro_choice:proChoice,maintenance_scenario:maint?'included':'excluded'});completed=true;
+  lastVerdict=best.cls;lastPlan=name;lastPeopleBand=peopleBand(total);lastYears=years; if(!completed){completed=true;track('CalculatorComplete',{people_band:lastPeopleBand,years:years,plan:name,verdict:best.cls,pro_choice:proChoice,maintenance_scenario:maint?'included':'excluded'});}
   out.focus();
 }
 function bindOutbound(){
   document.querySelectorAll('[data-outbound]').forEach(a=>{
     if(a.dataset.bound) return; a.dataset.bound='1';
-    a.addEventListener('click',()=>track('OutboundAffiliateClick',{destination:'blue',cta_location:a.dataset.ctaLocation||'calculator_result',verdict:lastVerdict,plan:lastPlan}));
+    a.addEventListener('click',()=>track('OutboundAffiliateClick',{destination:'blue',cta_location:a.dataset.ctaLocation||'calculator_result',verdict:lastVerdict,plan:lastPlan,people_band:lastPeopleBand,years:lastYears}));
   });
 }
 ['paidSeats','totalUsers','seat','years','pro','maintenance'].forEach(id=>$(id).addEventListener('input',()=>{
@@ -199,14 +201,14 @@ if(variant==='b_passou_30') $('lead').innerHTML='Conte equipe, clientes que só 
 function loadPixel(){
   if(!META_PIXEL_ID || window.fbq) return;
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init',META_PIXEL_ID);fbq('track','PageView');
+  fbq('init',META_PIXEL_ID);fbq('track','PageView',attributionParams(),{eventID:eventId()});
 }
 function storageGet(){ try{return localStorage.getItem('measurement-consent');}catch(e){return null;} }
 function storageSet(v){ try{localStorage.setItem('measurement-consent',v);}catch(e){} }
 let consentChoice=storageGet();
 if(META_PIXEL_ID && !consentChoice) $('consent').hidden=false;
 if(consentChoice==='accepted') loadPixel();
-$('acceptCookies').addEventListener('click',()=>{consentChoice='accepted';storageSet('accepted');$('consent').hidden=true;loadPixel();pendingEvents.splice(0).forEach(([n,p])=>fbq('trackCustom',n,p));});
+$('acceptCookies').addEventListener('click',()=>{consentChoice='accepted';storageSet('accepted');$('consent').hidden=true;loadPixel();const q=pendingEvents.splice(0);if(window.fbq)q.forEach(([n,p,id])=>fbq('trackCustom',n,p,{eventID:id}));});
 $('rejectCookies').addEventListener('click',()=>{consentChoice='rejected';storageSet('rejected');pendingEvents.length=0;$('consent').hidden=true;if(window.fbq)fbq('consent','revoke');});
 $('reviewConsent').addEventListener('click',()=>{ if(META_PIXEL_ID) $('consent').hidden=false; else alert('A medição ainda não está configurada nesta página.'); });
 </script>
