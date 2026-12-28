@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Calculadora: assento pago hoje × licença única para a equipe</title>
-<meta name="description" content="Compare assentos pagos hoje com a licença base de pagamento único do Blue, dentro do limite de usuários do plano. Produto em inglês, cartão em dólar sem Pix, sem trial; a calculadora pode dizer não troque.">
+<title>Calculadora: quanto a renovação por assento repete em 36 meses?</title>
+<meta name="description" content="Compare assentos pagos hoje com o pagamento inicial do Blue, dentro do limite de usuários do plano. Produto em inglês, cartão em dólar sem Pix, sem trial; a calculadora pode dizer não troque.">
 <meta property="og:title" content="Quanto sua equipe paga por assento — e quando não vale trocar?">
 <meta property="og:description" content="Calculadora honesta com condições na frente: inglês, dólar sem Pix, sem trial, limite de usuários e possível manutenção futura.">
 <meta property="og:type" content="website">
@@ -31,15 +31,16 @@ a.cta.secondary{background:#fff;color:var(--dark);border:1px solid var(--dark);p
 <body>
 <header>
 <p class="disclosure"><strong>Divulgação de afiliado:</strong> esta página contém link de afiliado para o Blue. Se você comprar por ele, recebo comissão. Não sou o Blue nem represento a empresa.</p>
-<h1>Quanto sua equipe paga por assento — e quando um pagamento inicial sai mais barato?</h1>
-<p class="lead">Compare os <strong>assentos pagos hoje</strong> com a licença base de pagamento único do Blue, dentro do limite de usuários do plano. Sem promessa de economia: a calculadora também diz quando <strong>não</strong> vale trocar.</p>
+<h1>Paga por assento? A renovação repete a conta. Compare 36 meses — e veja quando não trocar</h1>
+<p class="lead" id="lead">Cada renovação repete a fórmula: <strong>assentos pagos × preço por usuário/mês × 12</strong>. Compare esse acumulado com o pagamento inicial do Blue, dentro do limite de usuários do plano. Sem promessa de economia: a calculadora também diz quando <strong>não</strong> vale trocar.</p>
 <div class="chips" aria-label="Condições principais">
-<span class="chip">Produto em inglês</span><span class="chip">Cartão em dólar, sem Pix/boleto</span><span class="chip">Sem trial · garantia de 30 dias</span><span class="chip">Suspensos e clientes contam no limite</span><span class="chip">Manutenção futura possível: até US$50/ano</span>
+<span class="chip">Growth: US$299 inicial · até 30 usuários no total</span><span class="chip">Produto em inglês</span><span class="chip">Cartão em dólar, sem Pix/boleto</span><span class="chip">Sem trial · garantia de 30 dias</span><span class="chip">Suspensos e clientes contam no limite</span><span class="chip">Manutenção futura possível: até US$50/ano</span>
 </div>
 </header>
 <main>
 <section aria-labelledby="calc-title">
 <h2 id="calc-title">Faça a conta com seu preço atual</h2>
+<p><strong>Quem só olha pode custar duas vezes na comparação:</strong> se hoje ocupa assento pago, entra na mensalidade; no Blue, cliente, view-only e suspenso também consomem o limite de usuários. Por isso os dois números abaixo são separados. Se view-only é grátis hoje e empurra o total para um plano maior, a conta pode dizer “não troque”.</p>
 <p class="small">Não pré-carregamos um resultado favorável. Preencha os dois números separados: quem paga assento hoje nem sempre é quem contará no limite do Blue.</p>
 <div class="grid">
 <div><label for="paidSeats">Assentos pagos hoje</label><input id="paidSeats" type="number" min="1" max="10000" step="1" inputmode="numeric" placeholder="Ex.: 12" aria-describedby="paidHelp"><p class="small" id="paidHelp">Só quem gera cobrança por assento na ferramenta atual.</p></div>
@@ -65,7 +66,7 @@ a.cta.secondary{background:#fff;color:var(--dark);border:1px solid var(--dark);p
 <section aria-labelledby="plans-title">
 <h2 id="plans-title">Planos oficiais usados na conta</h2>
 <div class="table-wrap"><table>
-<caption>Licença base de pagamento único, dentro do limite de usuários</caption>
+<caption>Licença base de pagamento inicial único, dentro do limite de usuários</caption>
 <thead><tr><th scope="col">Plano</th><th scope="col">Pagamento inicial único</th><th scope="col">Usuários no total</th></tr></thead>
 <tbody>
 <tr><td>Starter</td><td>US$99</td><td>até 5</td></tr>
@@ -109,8 +110,10 @@ const META_PIXEL_ID = "2669950300185062";
 const $ = id => document.getElementById(id);
 const money = v => (v < 0 ? '−US$ ' : 'US$ ') + Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const money0 = v => (v < 0 ? '−US$ ' : 'US$ ') + Math.abs(Math.round(v)).toLocaleString('en-US');
-let started=false, completed=false;
-const UTM_PARAMS=(()=>{const q=new URLSearchParams(location.search),o={};['utm_source','utm_medium','utm_campaign','utm_content','placement','source'].forEach(k=>{const v=q.get(k);if(v)o[k]=String(v).slice(0,100);});return o;})(); let consentState='unknown';const eventQueue=[]; function track(name,params={}){const p={...UTM_PARAMS,...params};if(consentState==='accepted'&&window.fbq)fbq('trackCustom',name,p);else if(consentState==='unknown')eventQueue.push([name,p]);} function flushQueue(){while(eventQueue.length){const [n,p]=eventQueue.shift();if(window.fbq)fbq('trackCustom',n,p);}}
+let started=false, completed=false, lastVerdict='not_calculated', lastPlan='unknown';
+function attributionParams(){ const q=new URLSearchParams(location.search); const clean=v=>(v||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,80); return {utm_source:clean(q.get('utm_source')),utm_medium:clean(q.get('utm_medium')),utm_campaign:clean(q.get('utm_campaign')),utm_content:clean(q.get('utm_content')),placement:clean(q.get('placement')),site_source_name:clean(q.get('site_source_name'))}; }
+const pendingEvents=[];
+function track(name, params={}){ const payload={...params,...attributionParams()}; if(consentChoice==='rejected') return; if(consentChoice!=='accepted'){pendingEvents.push([name,payload]);return;} loadPixel(); if(window.fbq) fbq('trackCustom', name, payload); }
 function plan(p){
   if(p<=5) return ['Starter',99];
   if(p<=15) return ['Starter+',199];
@@ -141,8 +144,8 @@ function calc(){
   const paid=parseNumber('paidSeats'), total=parseNumber('totalUsers'), seat=parseNumber('seat'), years=+$('years').value;
   const proChoice=$('pro').value;
   const out=$('out');
-  if(!Number.isInteger(paid)||paid<1||paid>10000||!Number.isInteger(total)||total<1||total>10000||!Number.isFinite(seat)||seat<0){
-    out.innerHTML='<p class="verdict error">Confira os números: assentos pagos e usuários totais precisam ser inteiros a partir de 1; preço atual pode ser zero, mas não negativo.</p>';
+  if(!Number.isInteger(paid)||paid<1||paid>10000||!Number.isInteger(total)||total<1||total>10000||!Number.isFinite(seat)||seat<=0){
+    out.innerHTML='<p class="verdict error">Confira os números: assentos pagos e usuários totais precisam ser inteiros a partir de 1; preço atual precisa ser maior que zero para haver veredito.</p>';
     out.focus(); return;
   }
   const current=paid*seat*12*years;
@@ -167,19 +170,21 @@ function calc(){
   });
   html+='</tbody></table></div>';
   scenarios.forEach(s=>{ html+='<p class="verdict">'+s.label+': '+s.verdict+'</p>'; });
-  html+='<p class="small">Conta com '+paid+' × '+money(seat)+'/mês na ferramenta atual. Não inclui migração, treinamento, impostos, câmbio, IOF/taxas do cartão, suporte nem custo de oportunidade. Starter+/Growth+ constam nos docs de billing; confirme no checkout oficial.</p>';
-  const best=scenarios.reduce((a,b)=>b.diff>a.diff?b:a,scenarios[0]);
+  html+='<p><strong>Custo de não agir, sem urgência inventada:</strong> mantidos assentos e preço, a ferramenta atual soma '+money0(current)+' em '+years+' ano(s). Adiar não cria multa nem desconto nesta página; só mantém a próxima renovação na mesma fórmula até você mudar de plano, preço ou ferramenta.</p>';
+  if(total<paid) html+='<p class="error">Atenção: usuários totais menores que assentos pagos hoje. Confira se clientes, view-only e suspensos entraram; sem isso, a economia pode ficar inflada.</p>';
+  html+='<p class="small">Premissas abertas: preço e assentos constantes, sem reajuste. Conta com '+paid+' × '+money(seat)+'/mês na ferramenta atual. Não inclui migração, treinamento, impostos, câmbio, IOF/taxas do cartão, suporte nem custo de oportunidade. Starter+/Growth+ constam nos docs de billing; confirme no checkout oficial.</p>';
+  const best=scenarios.reduce((a,b)=>b.diff<a.diff?b:a,scenarios[0]);
   html+='<p class="small">Divulgação: o link abaixo é de afiliado; se comprar por ele, recebo comissão.</p>';
   if(best.cls==='avaliar') html+='<a class="cta" href="'+AFFILIATE_LINK+'" rel="sponsored nofollow noopener" data-outbound="1">Ver o Blue e conferir planos oficiais</a>';
   else html+='<a class="cta secondary" href="'+AFFILIATE_LINK+'" rel="sponsored nofollow noopener" data-outbound="1">Conferir os planos mesmo assim</a>';
   out.innerHTML=html; bindOutbound();
-  if(!completed){completed=true;track('CalculatorComplete',{people_band:peopleBand(total),years:years,plan:name,verdict:best.cls});}
+  lastVerdict=best.cls;lastPlan=name;track('CalculatorComplete',{people_band:peopleBand(total),years:years,plan:name,verdict:best.cls,pro_choice:proChoice,maintenance_scenario:maint?'included':'excluded'});completed=true;
   out.focus();
 }
 function bindOutbound(){
   document.querySelectorAll('[data-outbound]').forEach(a=>{
     if(a.dataset.bound) return; a.dataset.bound='1';
-    a.addEventListener('click',()=>track('OutboundAffiliateClick',{destination:'blue'}));
+    a.addEventListener('click',()=>track('OutboundAffiliateClick',{destination:'blue',cta_location:a.dataset.ctaLocation||'calculator_result',verdict:lastVerdict,plan:lastPlan}));
   });
 }
 ['paidSeats','totalUsers','seat','years','pro','maintenance'].forEach(id=>$(id).addEventListener('input',()=>{
@@ -188,18 +193,21 @@ function bindOutbound(){
 }));
 $('calcBtn').addEventListener('click',calc);
 
+const variant=new URLSearchParams(location.search).get('utm_content');
+if(variant==='a_conta_antes_renovar') $('lead').innerHTML='Antes de renovar, compare <strong>assentos pagos hoje</strong> com o pagamento inicial do Blue para até 30 usuários no total. A calculadora pode dizer <strong>não troque</strong>.';
+if(variant==='b_passou_30') $('lead').innerHTML='Conte equipe, clientes que só olham, view-only e suspensos. Se passar de 30 usuários no total, o Growth não serve — a calculadora mostra o plano e pode dizer <strong>não troque</strong>.';
 function loadPixel(){
   if(!META_PIXEL_ID || window.fbq) return;
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init',META_PIXEL_ID);fbq('track','PageView',UTM_PARAMS);flushQueue();
+  fbq('init',META_PIXEL_ID);fbq('track','PageView');
 }
 function storageGet(){ try{return localStorage.getItem('measurement-consent');}catch(e){return null;} }
 function storageSet(v){ try{localStorage.setItem('measurement-consent',v);}catch(e){} }
-const consentChoice=storageGet();
+let consentChoice=storageGet();
 if(META_PIXEL_ID && !consentChoice) $('consent').hidden=false;
-if(consentChoice==='accepted'){consentState='accepted';loadPixel();}else if(consentChoice==='rejected'){consentState='rejected';eventQueue.length=0;}
-$('acceptCookies').addEventListener('click',()=>{storageSet('accepted');consentState='accepted';$('consent').hidden=true;if(window.fbq){fbq('consent','grant');fbq('track','PageView',UTM_PARAMS);flushQueue();}else loadPixel();});
-$('rejectCookies').addEventListener('click',()=>{storageSet('rejected');consentState='rejected';eventQueue.length=0;if(window.fbq)fbq('consent','revoke');$('consent').hidden=true;});
+if(consentChoice==='accepted') loadPixel();
+$('acceptCookies').addEventListener('click',()=>{consentChoice='accepted';storageSet('accepted');$('consent').hidden=true;loadPixel();pendingEvents.splice(0).forEach(([n,p])=>fbq('trackCustom',n,p));});
+$('rejectCookies').addEventListener('click',()=>{consentChoice='rejected';storageSet('rejected');pendingEvents.length=0;$('consent').hidden=true;if(window.fbq)fbq('consent','revoke');});
 $('reviewConsent').addEventListener('click',()=>{ if(META_PIXEL_ID) $('consent').hidden=false; else alert('A medição ainda não está configurada nesta página.'); });
 </script>
 </body>
